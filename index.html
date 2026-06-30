@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxora Hotel | Luxury Stays & Bookings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root{
+    --navy: #0b1f3a;
+    --navy-deep: #07142a;
+    --gold: #caa45e;
+    --gold-light: #e8cfa0;
+    --cream: #f7f3ec;
+    --text-light: #cfd6e3;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--navy-deep);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .brand{
+    font-family: 'Playfair Display', serif;
+  }
+
+  .container{ max-width: 1200px; margin: auto; padding: 0 24px; }
+
+  a{ text-decoration: none; color: inherit; }
+
+  ul{ list-style: none; }
+
+  img{ display:block; max-width:100%; }
+
+  /* ============ NAVBAR ============ */
+  .navbar{
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1000;
+    padding: 22px 0;
+    transition: .35s;
+  }
+
+  .navbar.scrolled{
+    background: var(--navy-deep);
+    padding: 14px 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  }
+
+  .nav-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand{
+    color: var(--cream);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .brand span{ color: var(--gold); }
+
+  .nav-links{
+    display: flex;
+    gap: 34px;
+  }
+
+  .nav-links a{
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+  }
+
+  .nav-links a::after{
+    content: "";
+    position: absolute;
+    bottom: -8px; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: .3s;
+  }
+
+  .nav-links a:hover::after{ width: 100%; }
+
+  .nav-cta{
+    background: var(--gold);
+    color: var(--navy-deep) !important;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .burger{
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1100;
+  }
+
+  .burger span{
+    width: 26px; height: 2px;
+    background: var(--cream);
+    border-radius: 4px;
+    transition: .3s;
+  }
+
+  .burger.active span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+  .burger.active span:nth-child(2){ opacity: 0; }
+  .burger.active span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--cream);
+    background:
+      linear-gradient(rgba(7,20,42,.65), rgba(7,20,42,.75)),
+      url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    padding: 140px 20px 60px;
+  }
+
+  .hero .eyebrow{
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .hero h1{
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.2;
+    max-width: 800px;
+  }
+
+  .hero p{
+    margin-top: 18px;
+    font-size: 17px;
+    color: var(--text-light);
+    max-width: 560px;
+  }
+
+  /* booking widget */
+  .booking-box{
+    margin-top: 50px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(202,164,94,.35);
+    backdrop-filter: blur(6px);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: end;
+    justify-content: center;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .field{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+    min-width: 150px;
+  }
+
+  .field label{
+    font-size: 12px;
+    color: var(--gold-light);
+  }
+
+  .field input, .field select{
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: rgba(255,255,255,.92);
+    color: var(--navy-deep);
+  }
+
+  .search-btn{
+    padding: 13px 30px;
+    border: none;
+    border-radius: 10px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s;
+  }
+
+  .search-btn:hover{
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  /* ============ SECTION SHARED ============ */
+  section{ padding: 100px 0; }
+
+  .tag{
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .section-title{
+    text-align: center;
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 18px;
+    color: var(--navy-deep);
+  }
+
+  .section-sub{
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 60px;
+    color: #5b6478;
+    line-height: 1.8;
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all .7s ease;
+  }
+
+  .reveal.show{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============ ABOUT ============ */
+  .about{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about img{
+    border-radius: 18px;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+  }
+
+  .about-content h2{
+    font-size: 36px;
+    margin-bottom: 18px;
+  }
+
+  .about-content p{
+    color: #5b6478;
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  .about-stats{
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+  }
+
+  .about-stats div{ text-align: center; }
+
+  .about-stats strong{
+    display: block;
+    font-size: 30px;
+    color: var(--navy-deep);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .about-stats span{
+    font-size: 13px;
+    color: #8088a0;
+  }
+
+  /* ============ ROOMS ============ */
+  .rooms-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .room-card{
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(11,31,58,.08);
+    transition: .35s;
+  }
+
+  .room-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 16px 36px rgba(11,31,58,.14);
+  }
+
+  .room-card img{
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .room-info{ padding: 24px; }
+
+  .room-info h3{ font-size: 21px; margin-bottom: 8px; }
+
+  .room-info p{
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .room-meta{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 16px;
+  }
+
+  .room-price{
+    color: var(--navy-deep);
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .room-price span{
+    font-size: 12px;
+    color: #9aa1b1;
+    font-weight: 400;
+  }
+
+  .room-btn{
+    padding: 9px 20px;
+    border-radius: 30px;
+    background: var(--navy-deep);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: .25s;
+  }
+
+  .room-btn:hover{ background: var(--gold); color: var(--navy-deep); }
+
+  /* ============ AMENITIES ============ */
+  .amenities{ background: var(--navy-deep); color: var(--cream); }
+
+  .amenities .section-title, .amenities .tag{ color: var(--cream); }
+  .amenities .tag{ color: var(--gold); }
+  .amenities .section-sub{ color: var(--text-light); }
+
+  .amenities-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+  }
+
+  .amenity-card{
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(202,164,94,.2);
+    border-radius: 16px;
+    padding: 34px 24px;
+    text-align: center;
+    transition: .3s;
+  }
+
+  .amenity-card:hover{
+    background: rgba(202,164,94,.1);
+    transform: translateY(-6px);
+  }
+
+  .amenity-card i{
+    font-size: 30px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .amenity-card h4{ font-size: 17px; margin-bottom: 8px; }
+
+  .amenity-card p{ font-size: 13px; color: var(--text-light); line-height: 1.7; }
+
+  /* ============ GALLERY ============ */
+  .gallery-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 16px;
+  }
+
+  .gallery-grid img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: .3s;
+  }
+
+  .gallery-grid img:hover{ transform: scale(1.03); filter: brightness(1.08); }
+
+  .gallery-grid .big{ grid-column: span 2; grid-row: span 2; }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials{ background: #f0ece2; }
+
+  .testi-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .testi-card{
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 24px rgba(11,31,58,.06);
+  }
+
+  .testi-stars{ color: var(--gold); margin-bottom: 14px; }
+
+  .testi-card p{
+    color: #5b6478;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testi-person{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testi-person img{
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .testi-person h5{ font-size: 15px; }
+  .testi-person span{ font-size: 12px; color: #9aa1b1; }
+
+  /* ============ CONTACT ============ */
+  .contact-wrap{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+
+  .contact-info h3{ font-size: 28px; margin-bottom: 16px; }
+  .contact-info p{ color: #5b6478; line-height: 1.9; margin-bottom: 24px; }
+
+  .contact-item{
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .contact-item i{
+    color: var(--gold);
+    background: var(--navy-deep);
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-item h5{ font-size: 14px; margin-bottom: 3px; }
+  .contact-item span{ font-size: 13px; color: #5b6478; }
+
+  .contact-form{
+    background: #fff;
+    padding: 34px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(11,31,58,.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-form input, .contact-form textarea{
+    padding: 14px;
+    border: 1px solid #e3e1da;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    resize: none;
+    transition: .25s;
+  }
+
+  .contact-form input:focus, .contact-form textarea:focus{
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(202,164,94,.15);
+  }
+
+  .contact-form button{
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--navy-deep);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+  }
+
+  .contact-form button:hover{ background: var(--gold); color: var(--navy-deep); }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background: var(--navy-deep);
+    color: var(--text-light);
+    padding: 60px 0 24px;
+  }
+
+  .footer-grid{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-grid h4{
+    color: var(--cream);
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  .footer-grid ul li{ margin-bottom: 10px; }
+  .footer-grid ul li a{ font-size: 14px; color: var(--text-light); transition: .2s; }
+  .footer-grid ul li a:hover{ color: var(--gold); }
+
+  .footer-brand p{ font-size: 14px; line-height: 1.8; margin: 14px 0 20px; max-width: 320px; }
+
+  .socials{ display: flex; gap: 12px; }
+
+  .socials a{
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .25s;
+  }
+
+  .socials a:hover{ background: var(--gold); color: var(--navy-deep); }
+
+  .footer-bottom{
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: #7c8398;
+  }
+
+  /* ============ BACK TO TOP ============ */
+  #topBtn{
+    position: fixed;
+    bottom: 24px; right: 24px;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-size: 18px;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+
+  /* ============ WHATSAPP BUTTON ============ */
+  #whatsappBtn{
+    position: fixed;
+    bottom: 84px; right: 24px;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #fff;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(37,211,102,.45);
+    z-index: 999;
+    transition: .25s;
+    text-decoration: none;
+  }
+
+  #whatsappBtn:hover{
+    transform: scale(1.1);
+    box-shadow: 0 8px 24px rgba(37,211,102,.6);
+  }
+
+  #whatsappBtn .wa-tooltip{
+    position: absolute;
+    right: 62px;
+    background: #111;
+    color: #fff;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s;
+  }
+
+  #whatsappBtn:hover .wa-tooltip{ opacity: 1; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 992px){
+    .about{ grid-template-columns: 1fr; }
+    .about img{ height: 320px; }
+    .contact-wrap{ grid-template-columns: 1fr; }
+    .gallery-grid{ grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px){
+    .nav-links{
+      position: fixed;
+      top: 0; right: 0;
+      height: 100vh;
+      width: 70%;
+      background: var(--navy-deep);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      transform: translateX(100%);
+      transition: .4s ease;
+    }
+
+    .nav-links.active{ transform: translateX(0); }
+
+    .burger{ display: flex; }
+
+    .booking-box{ flex-direction: column; align-items: stretch; }
+    .field{ text-align: right; width: 100%; }
+
+    section{ padding: 70px 0; }
+
+    .footer-grid{ grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  @media (max-width: 480px){
+    .hero h1{ font-size: 30px; }
+    .gallery-grid{ grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; }
+    .about-stats{ gap: 22px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">Lux<span>ora</span></a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#rooms" class="nav-cta">Book Now</a></li>
+    </ul>
+
+    <div class="burger" id="burger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <span class="eyebrow">Welcome to Luxora Hotel</span>
+  <h1>Experience Comfort, Luxury & Unforgettable Stays</h1>
+  <p>Wake up to breathtaking views, world-class service, and rooms designed for total relaxation — right in the heart of the city.</p>
+
+  <form class="booking-box" id="booking-form">
+    <div class="field">
+      <label>Check-in</label>
+      <input type="date" id="checkin" required>
+    </div>
+    <div class="field">
+      <label>Check-out</label>
+      <input type="date" id="checkout" required>
+    </div>
+    <div class="field">
+      <label>Guests</label>
+      <select>
+        <option>1 Guest</option>
+        <option>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4+ Guests</option>
+      </select>
+    </div>
+    <button type="submit" class="search-btn">Check Availability</button>
+  </form>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container about">
+    <img class="reveal" src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=900&auto=format&fit=crop" alt="Hotel Lobby">
+
+    <div class="about-content reveal">
+      <span class="tag" style="text-align:right; display:block;">About Luxora</span>
+      <h2>A Sanctuary Of Comfort In The Heart Of The City</h2>
+      <p>For over a decade, Luxora Hotel has welcomed guests from around the world with warm hospitality, elegant interiors, and meticulous attention to detail.</p>
+      <p>Every room is thoughtfully designed to give you the perfect balance of comfort and luxury, while our team works around the clock to make your stay unforgettable.</p>
+
+      <div class="about-stats">
+        <div><strong>120+</strong><span>Rooms & Suites</span></div>
+        <div><strong>15k+</strong><span>Happy Guests</span></div>
+        <div><strong>4.9★</strong><span>Average Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOMS ============ -->
+<section id="rooms" style="background:#fbf9f5;">
+  <div class="container">
+    <span class="tag">Our Rooms</span>
+    <h2 class="section-title">Choose Your Perfect Stay</h2>
+    <p class="section-sub">From cozy standard rooms to luxurious suites, find the perfect space for your trip.</p>
+
+    <div class="rooms-grid">
+
+      <div class="room-card reveal">
+        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=800&auto=format&fit=crop" alt="Deluxe Room">
+        <div class="room-info">
+          <h3>Deluxe Room</h3>
+          <p>Spacious room with city view, king-size bed, and modern amenities for a relaxing stay.</p>
+          <div class="room-meta">
+            <div class="room-price">$120 <span>/ night</span></div>
+            <button class="room-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" alt="Executive Suite">
+        <div class="room-info">
+          <h3>Executive Suite</h3>
+          <p>A premium suite featuring a private lounge, sea view balcony, and luxury bath amenities.</p>
+          <div class="room-meta">
+            <div class="room-price">$220 <span>/ night</span></div>
+            <button class="room-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800&auto=format&fit=crop" alt="Family Room">
+        <div class="room-info">
+          <h3>Family Room</h3>
+          <p>Comfortable and spacious, ideal for families, with two bedrooms and a shared living area.</p>
+          <div class="room-meta">
+            <div class="room-price">$180 <span>/ night</span></div>
+            <button class="room-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop" alt="Presidential Suite">
+        <div class="room-info">
+          <h3>Presidential Suite</h3>
+          <p>The ultimate luxury experience with a private terrace, jacuzzi, and dedicated butler service.</p>
+          <div class="room-meta">
+            <div class="room-price">$350 <span>/ night</span></div>
+            <button class="room-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMENITIES ============ -->
+<section class="amenities" id="amenities">
+  <div class="container">
+    <span class="tag">What We Offer</span>
+    <h2 class="section-title">Hotel Amenities</h2>
+    <p class="section-sub">Everything you need for a perfect stay, all in one place.</p>
+
+    <div class="amenities-grid">
+      <div class="amenity-card reveal">
+        <i class="fa-solid fa-wifi"></i>
+        <h4>Free Wi-Fi</h4>
+        <p>High-speed internet access throughout the entire hotel.</p>
+      </div>
+      <div class="amenity-card reveal">
+        <i class="fa-solid fa-utensils"></i>
+        <h4>Fine Dining</h4>
+        <p>Enjoy gourmet meals at our in-house restaurant & bar.</p>
+      </div>
+      <div class="amenity-card reveal">
+        <i class="fa-solid fa-person-swimming"></i>
+        <h4>Swimming Pool</h4>
+        <p>A stunning rooftop pool with panoramic city views.</p>
+      </div>
+      <div class="amenity-card reveal">
+        <i class="fa-solid fa-spa"></i>
+        <h4>Spa & Wellness</h4>
+        <p>Relax and rejuvenate at our luxury spa center.</p>
+      </div>
+      <div class="amenity-card reveal">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h4>Fitness Center</h4>
+        <p>Fully equipped 24/7 gym for all fitness levels.</p>
+      </div>
+      <div class="amenity-card reveal">
+        <i class="fa-solid fa-square-parking"></i>
+        <h4>Free Parking</h4>
+        <p>Secure on-site parking available for all guests.</p>
+      </div>
+      <div class="amenity-card reveal">
+        <i class="fa-solid fa-concierge-bell"></i>
+        <h4>24/7 Room Service</h4>
+        <p>Our team is always available to assist you, anytime.</p>
+      </div>
+      <div class="amenity-card reveal">
+        <i class="fa-solid fa-plane"></i>
+        <h4>Airport Shuttle</h4>
+        <p>Complimentary pickup and drop-off service available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="container">
+    <span class="tag">Take A Look</span>
+    <h2 class="section-title">Hotel Gallery</h2>
+    <p class="section-sub">A glimpse into the comfort and elegance that awaits you.</p>
+
+    <div class="gallery-grid">
+      <img class="big" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=1000&auto=format&fit=crop" alt="Hotel">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=600&auto=format&fit=crop" alt="Hotel">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=600&auto=format&fit=crop" alt="Hotel">
+      <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=600&auto=format&fit=crop" alt="Hotel">
+      <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=600&auto=format&fit=crop" alt="Hotel">
+      <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=600&auto=format&fit=crop" alt="Hotel">
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials">
+  <div class="container">
+    <span class="tag">Guest Reviews</span>
+    <h2 class="section-title">What Our Guests Say</h2>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"An incredible stay from start to finish. The staff were so attentive and the room was spotless and beautiful."</p>
+        <div class="testi-person">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Guest">
+          <div><h5>Laila Hassan</h5><span>Cairo, Egypt</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Best hotel experience we've had in years. The view from our suite was simply breathtaking."</p>
+        <div class="testi-person">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Guest">
+          <div><h5>Omar Khaled</h5><span>Alexandria, Egypt</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Luxurious, clean, and the service was beyond excellent. We will definitely be back again soon."</p>
+        <div class="testi-person">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Guest">
+          <div><h5>Mariam Adel</h5><span>Giza, Egypt</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="background:#fbf9f5;">
+  <div class="container contact-wrap">
+
+    <div class="contact-info reveal">
+      <span class="tag" style="text-align:right; display:block;">Get In Touch</span>
+      <h3>We'd Love To Hear From You</h3>
+      <p>Have a question about your booking or want to plan a special stay? Reach out to us anytime.</p>
+
+      <div class="contact-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <div><h5>Address</h5><span>12 Corniche St., Cairo, Egypt</span></div>
+      </div>
+      <div class="contact-item">
+        <i class="fa-solid fa-phone"></i>
+        <div><h5>Phone</h5><span>01024822962</span></div>
+      </div>
+      <div class="contact-item">
+        <i class="fa-solid fa-envelope"></i>
+        <div><h5>Email</h5><span>shroukalaa6091120@gmail.com</span></div>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="text" placeholder="Subject">
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="brand">Lux<span style="color:var(--gold)">ora</span></a>
+      <p>A luxury hotel experience designed around comfort, elegance, and unforgettable memories.</p>
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Newsletter</h4>
+      <ul>
+        <li><a href="#">Subscribe for offers</a></li>
+        <li><a href="#">& exclusive deals</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom container">
+    © 2026 Luxora Hotel. All Rights Reserved.
+  </div>
+</footer>
+
+<a id="whatsappBtn" href="https://wa.me/201024822962" target="_blank" rel="noopener">
+  <i class="fa-brands fa-whatsapp"></i>
+  <span class="wa-tooltip">تواصل معنا على واتساب</span>
+</a>
+
+<button id="topBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+  /* Navbar scroll effect */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+
+    const topBtn = document.getElementById('topBtn');
+    topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+  });
+
+  /* Burger menu */
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('nav-links');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  /* Back to top */
+  document.getElementById('topBtn').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* Booking form */
+  document.getElementById('booking-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Searching availability... (this is a demo form, connect it to a real booking system later)');
+  });
+
+  /* Contact form */
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Message sent successfully! (demo form)');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
